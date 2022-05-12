@@ -265,15 +265,15 @@ MODE 字段的取值如下图，为此我们尝试将 12 和 13 分别设置为 
                      ---------------------------------------------------------------
                     |  Value  |   Name    | 			 Description                |
                     |---------------------------------------------------------------|
-                    |    0    | Bare      | No translation or protection          	|
-                    |  1 - 7  | ---       | Reserved for standard use             	|
-                    |    8    | Sv39(4kb) | Page-based 39 bit virtual addressing  	| 
-                    |    9    | Sv48(4kb) | Page-based 48 bit virtual addressing  	|
-                    |    10   | Sv57(4kb) | Page-based 57 bit virtual addressing  	|
-                    |    11   | Sv64(4kb) | Page-based 64 bit virtual addressing  	|
-                    |    12   | Sv47(16kb)| Page-based 47 bit virtual addressing  	| 
+                    |    0    | Bare      | No translation or protection            |
+                    |  1 - 7  | ---       | Reserved for standard use               |
+                    |    8    | Sv39(4kb) | Page-based 39 bit virtual addressing    | 
+                    |    9    | Sv48(4kb) | Page-based 48 bit virtual addressing    |
+                    |    10   | Sv57(4kb) | Page-based 57 bit virtual addressing    |
+                    |    11   | Sv64(4kb) | Page-based 64 bit virtual addressing    |
+                    |    12   | Sv47(16kb)| Page-based 47 bit virtual addressing    | 
                     |    13   | Sv58(16kb)| Page-based 58 bit virtual addressing    | 
-                    | 14 - 15 | ---       | Reserved for standard use             	|
+                    | 14 - 15 | ---       | Reserved for standard use               |
                      ---------------------------------------------------------------
 ```
 
