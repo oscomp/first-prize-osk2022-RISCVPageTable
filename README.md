@@ -263,7 +263,7 @@ MODE 字段的取值如下图，为此我们尝试将 12 和 13 分别设置为 
 ```c
                                                  RV 64
                      ---------------------------------------------------------------
-                    |  Value  |   Name    | 			 Description                |
+                    |  Value  |   Name    |              Description                |
                     |---------------------------------------------------------------|
                     |    0    | Bare      | No translation or protection            |
                     |  1 - 7  | ---       | Reserved for standard use               |
