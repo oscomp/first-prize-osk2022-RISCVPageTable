@@ -313,6 +313,12 @@ two-stage页表查询需要进行两次地址翻译，第一次（stage 1）是�
 
 <div align=center><img src="https://s2.loli.net/2022/05/12/W4H2zqvMoZsOPkL.jpg" alt="stage2-16k" width = 70% height = 70% /></div>
 
+哈希表项结构方面，哈希表项大小为64bytes。构成如下：Valid(1byte)+保留位(1Byte)+Tag(6Bytes)+8PTE(8*7=56bytes)。Valid字节用于检测当前表项是否有效。tag位由block_number构成，用于检查是否为同一个页。8个PTE只占56bytes是因为我们对PTE进行了紧致。在我们设计的分页方案中，PTE的51-0位是有效位，63-52位是保留位。因此，我们舍去63-56位，将原本8bytes的PTE紧致成7bytes；8个紧致后的PTE存放在表项的55-0位，共计56bytes。
+
+查询过程方面，对于一个GPA，首先进行stage-1的页索引流程，以VPN作为表项索引，从vsatp存储的根页表开始，逐级查找PTE，直至获得GPA的PPN部分，配合offset获得完整的GPA地址。接着根据GPA进行stage-2的页索引流程，以GPA的PPN作为表项索引，先从hgsatp找到对应的表项，接着，检查Valid位并比对block_num与tag位，检查是否为同一个页。若不是，则引发缺页失效。最后，根据block_offset在8个PTE中找到对应的PTE，并通过PTE查出HPA的PPN部分，结合page_offset生成最终的HPA。
+
+在效率方面，《Hash, Don’t Cache (the Page Table)》一文指出，经过优化的哈希页表相比于带有PWC的x86-64基数页表，减少了测试集1%-27%的运行时间。
+
 ## 四、测试与对比
 
 我们在`stream`测试集上进行了测试，对比了在Host上的使用16kb页表大小与使用原有4kb页表大小的性能，以及在启用`kvm`使能后，在Guest上的使用hash页表与使用原有三级页表映射的性能。
