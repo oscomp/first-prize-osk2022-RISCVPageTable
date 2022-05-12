@@ -1,0 +1,3 @@
+[submodule "riscv-hash"]
+	path = riscv-hash
+	url = https://gitlab.eduxiji.net/facinating/riscv-hash.git
