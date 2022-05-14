@@ -45,4 +45,5 @@
 * code：存放了改进后的linux源码，用于测试的`test_OS`以及修改的`RISC-V`仿真器。
 * images：存放了此README文件引用的图片。
 * Record：存放了时间进度安排文件。
+* reference: 存放了该项目的参考文献。
 * 哈希页表实现虚拟机stage-2页表说明文档
