@@ -30,7 +30,7 @@ RISC-V指令集以其开源运作模式，获得世界各地研究人员和开�
 
 - [x] 第一题：基本的环境搭建和熟悉
 - [x] 第二题：在RISC-V的stage-2中实现了16K粒度的页表项格式
-- [x] 第三题：在RISC-V的stage-2中实现了哈希页表
+- [ ] 第三题：在RISC-V的stage-2中实现了哈希页表
 
 详细情况见：[赛题完成情况详细说明](Schedule.md)
 
@@ -47,26 +47,8 @@ RISC-V指令集以其开源运作模式，获得世界各地研究人员和开�
 
 # 文档信息
 
-* 初赛说明文档：[哈希页表实现虚拟机stage-2页表说明文档](哈希页表实现虚拟机stage-2页表说明文档.pdf)
-
 * 技术文档：[哈希页表实现虚拟机stage-2页表技术文档](proj121开发文档.pdf)
 
-
-在完成所有的实验要求的基础上，我们和赛题导师进行了沟通，将16K和哈希两种技术结合，性能测试结果如下：
-
-
-<div align="center"><img src="images/mbw.png" width = 60% height = 60%></div>
-<!-------   src:图片地址,width和 height 分别是宽度和高度缩放   --------->
-<br>
-<div align="center" style="color:orange; border-bottom: 1px solid #d9d9d9;display: inline-block;color: #999;padding: 2px;">图1:Guest OS在MBW上的性能测试结果</div>
-<!------------下标需要自己手动加------------->
-
-
-<div align="center"><img style="border-radius: 0.3125em;box-shadow: 0 2px 4px 0 rgba(34,36,38,.12),0 2px 10px 0 rgba(34,36,38,.08);" src="images/stream.png" width = 60% height = 60%></div>
-<!-------   src:图片地址,width和 height 分别是宽度和高度缩放   --------->
-<br>
-<div align="center" style="color:orange; border-bottom: 1px solid #d9d9d9;display: inline-block;color: #999;padding: 2px;">图2:Guest OS在STREAM上的性能测试结果</div>
-<!------------下标需要自己手动加------------->
 
 详细测试情况请见[技术文档](proj121开发文档.pdf)。
 
@@ -80,9 +62,7 @@ RISC-V指令集以其开源运作模式，获得世界各地研究人员和开�
 # 目录索引
 
 * code：存放了改进后的linux源码，用于测试的`test_OS`以及修改的`RISC-V`仿真器。
-* exp_results: 存放了测试结果，包含MBW,STREAM,LMbench三个benchmark测试结果。
 * images：存放了此README文件引用的图片。
 * Record：存放了时间进度安排文件。
 * reference: 存放了该项目的参考文献。
-* 哈希页表实现虚拟机stage-2页表说明文档
 * proj121开发文档
