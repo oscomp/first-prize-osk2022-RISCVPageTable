@@ -68,7 +68,7 @@ RISC-V指令集以其开源运作模式，获得世界各地研究人员和开�
 <div align="center" style="color:orange; border-bottom: 1px solid #d9d9d9;display: inline-block;color: #999;padding: 2px;">图2:Guest OS在STREAM上的性能测试结果</div>
 <!------------下标需要自己手动加------------->
 
-详细测试情况请见[技术文档](proj121开发文档.pdf)
+详细测试情况请见[技术文档](proj121开发文档.pdf)。
 
 # 后续工作
 
@@ -85,3 +85,4 @@ RISC-V指令集以其开源运作模式，获得世界各地研究人员和开�
 * Record：存放了时间进度安排文件。
 * reference: 存放了该项目的参考文献。
 * 哈希页表实现虚拟机stage-2页表说明文档
+* proj121开发文档
