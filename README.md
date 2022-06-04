@@ -55,19 +55,20 @@ RISC-V指令集以其开源运作模式，获得世界各地研究人员和开�
 在完成所有的实验要求的基础上，我们和赛题导师进行了沟通，将16K和哈希两种技术结合，性能测试结果如下：
 
 
-<div align="center"><img src="https://s2.loli.net/2022/05/12/bdh9Ikptz1i86gu.png" width = 60% height = 60%></div>
+<div align="center"><img src="images/mbw.png" width = 60% height = 60%></div>
 <!-------   src:图片地址,width和 height 分别是宽度和高度缩放   --------->
 <br>
-<div align="center" style="color:orange; border-bottom: 1px solid #d9d9d9;display: inline-block;color: #999;padding: 2px;">图1:Guest性能测试</div>
+<div align="center" style="color:orange; border-bottom: 1px solid #d9d9d9;display: inline-block;color: #999;padding: 2px;">图1:Guest OS在MBW上的性能测试结果</div>
 <!------------下标需要自己手动加------------->
 
 
-<div align="center"><img style="border-radius: 0.3125em;box-shadow: 0 2px 4px 0 rgba(34,36,38,.12),0 2px 10px 0 rgba(34,36,38,.08);" src="https://s2.loli.net/2022/05/12/MYghpAPsboaS1ew.png" width = 60% height = 60%></div>
+<div align="center"><img style="border-radius: 0.3125em;box-shadow: 0 2px 4px 0 rgba(34,36,38,.12),0 2px 10px 0 rgba(34,36,38,.08);" src="images/stream.png" width = 60% height = 60%></div>
 <!-------   src:图片地址,width和 height 分别是宽度和高度缩放   --------->
 <br>
-<div align="center" style="color:orange; border-bottom: 1px solid #d9d9d9;display: inline-block;color: #999;padding: 2px;">图2:Host性能测试</div>
+<div align="center" style="color:orange; border-bottom: 1px solid #d9d9d9;display: inline-block;color: #999;padding: 2px;">图2:Guest OS在STREAM上的性能测试结果</div>
 <!------------下标需要自己手动加------------->
 
+详细测试情况请见[技术文档](proj121开发文档.pdf)
 
 # 后续工作
 
