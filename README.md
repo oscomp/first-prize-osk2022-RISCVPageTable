@@ -79,6 +79,7 @@ RISC-V指令集以其开源运作模式，获得世界各地研究人员和开�
 # 目录索引
 
 * code：存放了改进后的linux源码，用于测试的`test_OS`以及修改的`RISC-V`仿真器。
+* exp_results: 存放了测试结果，包含MBW,STREAM,LMbench三个benchmark测试结果。
 * images：存放了此README文件引用的图片。
 * Record：存放了时间进度安排文件。
 * reference: 存放了该项目的参考文献。

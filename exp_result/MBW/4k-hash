@@ -1,0 +1,17 @@
+/apps # cat mbw_test
+---------test for mbw---------
+AVG     Method: MEMCPY  Elapsed: 0.1148ms        KiB: 10.0      Copy: 85.066 MiB/s
+AVG     Method: DUMB    Elapsed: 0.0566ms        KiB: 10.0      Copy: 172.538 MiB/s
+AVG     Method: MCBLOCK Elapsed: 0.1006ms        KiB: 10.0      Copy: 97.074 MiB/s
+AVG     Method: MEMCPY  Elapsed: 0.3118ms        KiB: 100.0     Copy: 313.202 MiB/s
+AVG     Method: DUMB    Elapsed: 0.5070ms        KiB: 100.0     Copy: 192.616 MiB/s
+AVG     Method: MCBLOCK Elapsed: 0.2086ms        KiB: 100.0     Copy: 468.151 MiB/s
+AVG     Method: MEMCPY  Elapsed: 2.1406ms        KiB: 1024.0    Copy: 467.159 MiB/s
+AVG     Method: DUMB    Elapsed: 5.3474ms        KiB: 1024.0    Copy: 187.007 MiB/s
+AVG     Method: MCBLOCK Elapsed: 1.6482ms        KiB: 1024.0    Copy: 606.722 MiB/s
+AVG     Method: MEMCPY  Elapsed: 22.7242ms       KiB: 10240.0   Copy: 440.059 MiB/s
+AVG     Method: DUMB    Elapsed: 53.4024ms       KiB: 10240.0   Copy: 187.258 MiB/s
+AVG     Method: MCBLOCK Elapsed: 22.9704ms       KiB: 10240.0   Copy: 435.343 MiB/s
+AVG     Method: MEMCPY  Elapsed: 220.4874ms      KiB: 102400.0  Copy: 453.541 MiB/s
+AVG     Method: DUMB    Elapsed: 550.7266ms      KiB: 102400.0  Copy: 181.578 MiB/s
+AVG     Method: MCBLOCK Elapsed: 221.3058ms      KiB: 102400.0  Copy: 451.863 MiB/s
