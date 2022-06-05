@@ -40,11 +40,11 @@ RISC-V指令集以其开源运作模式，获得世界各地研究人员和开�
 
 ## 四、测评结果
 
-* Guest OS 测评结果
-<div align=center><img src="images/guest-1M.png" alt="logo" width = 70% height = 70% /></div>
+* **Guest OS 测评结果**
+<div align=center><img src="images/guest-1M.png" alt="logo" width = 60% height = 60% /></div>
 
-* Host OS 测评结果
-<div align=center><img src="images/host-1M.png" alt="logo" width = 70% height = 70% /></div>
+* **Host OS 测评结果**
+<div align=center><img src="images/host-1M.png" alt="logo" width = 60% height = 60% /></div>
 
 详细测试情况见：[哈希页表实现虚拟机stage-2页表技术文档](proj121开发文档.pdf)
 
