@@ -57,9 +57,9 @@ apt-get install pkg-config,ninja-build,libglib2.0-dev  binutils-dev libboost-all
 ```
 
 
-#### 安装qemu
+#### 安装Qemu
 
-qemu源码位于code/16k/qemu下
+> ps:支持16K页粒度页表的qemu源码位于code/16k/qemu下，之后所有的操作建议在code/16k目录下完成
 
 ```shell
 cd qemu
@@ -82,13 +82,11 @@ make PLATFORM=generic -j64
 cd ..
 ```
 
-
-
 ## 3. Build Common Host & Guest Linux Kernel Image
 
 We can use same RISC-V 64bit Linux kernel as Guest and Host kernel so no need to compile them separately.
 
-源码位于code/16k/linux下
+> ps:支持16K页粒度页表的linux源码位于code/16k/linux下，之后所有的操作建议在code/16k目录下完成
 
 ```shell
 export ARCH=riscv
@@ -155,21 +153,21 @@ cd ..
 
 #### busybox
 
+* 从github仓库中获取源码
 ```shell
 export ARCH=riscv
 export CROSS_COMPILE=riscv64-unknown-linux-gnu-
-
 git clone https://github.com/kvm-riscv/howto.git
 wget https://busybox.net/downloads/busybox-1.33.1.tar.bz2
 tar -C . -xvf ./busybox-1.33.1.tar.bz2
 mv ./busybox-1.33.1 ./busybox-1.33.1-kvm-riscv64
 ```
 
+* 编译busybox
 ```sh
 cp -f ./howto/configs/busybox-1.33.1_defconfig busybox-1.33.1-kvm-riscv64/.config
 make -C busybox-1.33.1-kvm-riscv64 oldconfig
 make -C busybox-1.33.1-kvm-riscv64 install -j64 CFLAGS=-Wl,-z,max-page-size=16384
-
 mkdir -p busybox-1.33.1-kvm-riscv64/_install/etc/init.d
 mkdir -p busybox-1.33.1-kvm-riscv64/_install/dev
 mkdir -p busybox-1.33.1-kvm-riscv64/_install/proc
