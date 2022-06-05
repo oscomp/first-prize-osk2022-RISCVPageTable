@@ -41,7 +41,10 @@ RISC-V指令集以其开源运作模式，获得世界各地研究人员和开�
 ## 四、测评结果
 
 * **Guest OS 测评结果**
+    * 运行时间
 <div align=center><img src="images/guest-1M.png" alt="logo" width = 60% height = 60% /></div>
+    * 访存次数
+<div align=center><img src="images/stream-16k.png" alt="logo" width = 60% height = 60% /></div>
 
 * **Host OS 测评结果**
 <div align=center><img src="images/host-1M.png" alt="logo" width = 60% height = 60% /></div>
