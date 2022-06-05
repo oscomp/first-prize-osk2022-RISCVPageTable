@@ -124,8 +124,24 @@ cd ..
 
 ## 5. Build KVMTOOL
 
+### 克隆源码
 ```shell
 git clone https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git
+```
+### 修改KVMTOOL使其支持16K页大小
+
+```c
+-- kvmtool/riscv/include/kvm/kvm-arch.h
+#define MAX_PAGE_SIZE		SZ_16K
+```
+
+```makefile
+-- kvmtool/Makefile
+CC	:= $(CROSS_COMPILE)gcc  
+CFLAGS	:= -Wl,-z,max-page-size=16384
+```
+
+```shell
 export ARCH=riscv
 export CROSS_COMPILE=riscv64-unknown-linux-gnu-
 cd kvmtool
@@ -149,7 +165,7 @@ tar -C . -xvf ./busybox-1.33.1.tar.bz2
 mv ./busybox-1.33.1 ./busybox-1.33.1-kvm-riscv64
 ```
 
-```shell
+```sh
 cp -f ./howto/configs/busybox-1.33.1_defconfig busybox-1.33.1-kvm-riscv64/.config
 make -C busybox-1.33.1-kvm-riscv64 oldconfig
 make -C busybox-1.33.1-kvm-riscv64 install -j64 CFLAGS=-Wl,-z,max-page-size=16384
@@ -163,6 +179,27 @@ ln -sf /sbin/init busybox-1.33.1-kvm-riscv64/_install/init
 cp -f ./howto/configs/busybox/fstab busybox-1.33.1-kvm-riscv64/_install/etc/fstab
 cp -f ./howto/configs/busybox/rcS busybox-1.33.1-kvm-riscv64/_install/etc/init.d/rcS
 cp -f ./howto/configs/busybox/motd busybox-1.33.1-kvm-riscv64/_install/etc/motd
+```
+
+* 为Guest OS 提供根文件系统
+```sh
+cd busybox-1.33.1-kvm-riscv64
+cp -r _install _install_guest
+mv _install _install_host
+mv _install_guest _install 
+cd ..
+cd busybox-1.33.1-kvm-riscv64/_install; find ./ | cpio -o -H newc > ../../guest.img; cd -
+```
+
+
+* 为Host OS 提供根文件系统
+```sh
+cd busybox-1.33.1-kvm-riscv64/
+mv _install _install_guest
+mv _install_host _install 
+cd ..
+cp -f guest.img busybox-1.33.1-kvm-riscv64/_install/apps
+cd busybox-1.33.1-kvm-riscv64/_install; find ./ | cpio -o -H newc > ../../rootfs_kvm_riscv64.img; cd -
 cp -f ./kvmtool/lkvm-static busybox-1.33.1-kvm-riscv64/_install/apps
 cp -f ./build-riscv64/arch/riscv/boot/Image busybox-1.33.1-kvm-riscv64/_install/apps
 cp -f ./build-riscv64/arch/riscv/kvm/kvm.ko busybox-1.33.1-kvm-riscv64/_install/apps
@@ -188,5 +225,7 @@ insmod apps/kvm.ko
 Run Guest Linux using KVMTOOL after the KVM RISC-V module is inserted
 
 ```shell
-./apps/lkvm-static run -m 128 -c2 --console serial -p "console=ttyS0 earlycon=uart8250,mmio,0x3f8" -k ./apps/Image --debug
+insmod apps/kvm.ko
+./apps/lkvm-static run -m 512 -c1 --console serial -i ./apps/guest.img  -p "console=ttyS0 earlycon=uart8250,mmio,0x3f8" -k ./apps/Image --debug
 ```
+
