@@ -78,7 +78,7 @@ cd ..
 git clone https://github.com/riscv/opensbi.git
 cd opensbi
 export CROSS_COMPILE=riscv64-unknown-linux-gnu-
-make PLATFORM=generic -j4
+make PLATFORM=generic -j64
 cd ..
 ```
 

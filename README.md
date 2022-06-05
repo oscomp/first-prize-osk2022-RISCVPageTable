@@ -38,7 +38,18 @@ RISC-V指令集以其开源运作模式，获得世界各地研究人员和开�
 详细情况见：[赛题完成情况详细说明](Schedule.md)
 
 
-## 四、当前碰到的困难
+## 四、测评结果
+
+* Guest OS 测评结果
+<div align=center><img src="images/guest-1M.png" alt="logo" width = 70% height = 70% /></div>
+
+* Host OS 测评结果
+<div align=center><img src="images/host-1M.png" alt="logo" width = 70% height = 70% /></div>
+
+详细测试情况见：[哈希页表实现虚拟机stage-2页表技术文档](proj121开发文档.pdf)
+
+## 五、当前碰到的困难
+
 
 * 测试手段较少,目前只在`stream`测试集上进行了性能测试。
 
