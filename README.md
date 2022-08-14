@@ -1,6 +1,6 @@
 <div align=center><img src="images/logo.png" alt="logo" width = 70% height = 70% /></div>
 
-# Proj121-Page table using hash table
+# Page table using hash table
 
 ## 队伍基本信息
 
@@ -27,9 +27,6 @@ RISC-V指令集以其开源运作模式，获得世界各地研究人员和开�
 
 该项目通过优化stage-2页表的页粒度和页表机制来降低TLB压力，提升访存性能，间接地降低进程切换开销。
 
-## 二、与导师的沟通情况
-
-目前与项目导师已建立了微信群，并对于题目有了深入的探讨，从环境的配置熟悉到最终测试都进行了充足的交流。
 
 ## 三、当前开发状态
 
