@@ -1,6 +1,8 @@
 <div align=center><img src="images/logo.png" alt="logo" width = 70% height = 70% /></div>
 
-# 队伍基本信息
+# Proj121-Page table using hash table
+
+## 队伍基本信息
 
 队名：“金角银角与钝角”来自**浙江大学**，基本情况如下：
 
