@@ -2,7 +2,7 @@
 
 # Page table using hash table
 
-题目链接：[Proj121-Page table using hash table](https://github.com/oscomp/proj121-page-table-using-hashtable)&emsp;难度：**高**
+题目链接：[Proj121-Page table using hash table](https://github.com/oscomp/proj121-page-table-using-hashtable)&emsp;难度：**高**&emsp;&emsp;(Github镜像仓库:)[https://github.com/zyxzyq/Proj121-page-table-using-hashtable-.git]
 
 更详细的内容可以观看[2022全国大学生系统能力大赛操作系统设计赛第九场技术培训会项目四](https://www.bilibili.com/video/BV1hd4y1U7TH?spm_id_from=333.337.search-card.all.click)&emsp;[Proj121 直播录屏（纯享版）](Video/0731分享.mp4)
 
