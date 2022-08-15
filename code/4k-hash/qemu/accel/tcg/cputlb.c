@@ -55,14 +55,6 @@ static double mymsecond(struct timespec time1,struct timespec time2)
 /* #define DEBUG_TLB */
 /* #define DEBUG_TLB_LOG */
 
-char filename[50] = "/home/oscomp/proj121-code/4k-hash/test";
-extern double interval_test;
-extern unsigned long all_cnt;
-extern unsigned long mmu_cnt;
-extern unsigned long load_helper_cnt;
-extern unsigned long store_helper_cnt;
-extern bool is_test;
-
 #ifdef DEBUG_TLB
 # define DEBUG_TLB_GATE 1
 # ifdef DEBUG_TLB_LOG
@@ -1564,23 +1556,8 @@ tb_page_addr_t get_page_addr_code_hostp(CPUArchState *env, target_ulong addr,
 }
 
 tb_page_addr_t get_page_addr_code(CPUArchState *env, target_ulong addr)
-{
-    #ifdef TEST_TIME
-    struct timespec time1,time2;
-    if(is_test){
-        clock_gettime(CLOCK_REALTIME, &time1);
-    }
-    #endif
-    if(is_test) mmu_cnt++;
-    
-    tb_page_addr_t tmp = get_page_addr_code_hostp(env, addr, NULL);
-    #ifdef TEST_TIME
-    if(is_test){
-        clock_gettime(CLOCK_REALTIME, &time2);
-        interval_test += mymsecond(time1,time2);
-    }
-    #endif
-    return tmp;
+{    
+    return get_page_addr_code_hostp(env, addr, NULL);
 }
 
 static void notdirty_write(CPUState *cpu, vaddr mem_vaddr, unsigned size,
@@ -1942,12 +1919,6 @@ load_helper(CPUArchState *env, target_ulong addr, MemOpIdx oi,
             uintptr_t retaddr, MemOp op, bool code_read,
             FullLoadHelper *full_load)
 {
-    #ifdef TEST_TIME
-    struct timespec time1,time2;
-    if(is_test){
-        clock_gettime(CLOCK_REALTIME, &time1);
-    }
-    #endif
     uintptr_t mmu_idx = get_mmuidx(oi);
     uintptr_t index = tlb_index(env, mmu_idx, addr);
     CPUTLBEntry *entry = tlb_entry(env, mmu_idx, addr);
@@ -1966,13 +1937,11 @@ load_helper(CPUArchState *env, target_ulong addr, MemOpIdx oi,
         cpu_unaligned_access(env_cpu(env), addr, access_type,
                              mmu_idx, retaddr);
     }
-    if(is_test) mmu_cnt++;
 
     /* If the TLB entry is for a different page, reload and try again.  */
     if (!tlb_hit(tlb_addr, addr)) {
         if (!victim_tlb_hit(env, mmu_idx, index, tlb_off,
                             addr & TARGET_PAGE_MASK)) {
-            if(is_test) load_helper_cnt ++;
             tlb_fill(env_cpu(env), addr, size,
                      access_type, mmu_idx, retaddr);
             index = tlb_index(env, mmu_idx, addr);
@@ -2047,12 +2016,6 @@ load_helper(CPUArchState *env, target_ulong addr, MemOpIdx oi,
     }
 
     haddr = (void *)((uintptr_t)addr + entry->addend);
-    #ifdef TEST_TIME
-    if(is_test){
-        clock_gettime(CLOCK_REALTIME, &time2);
-        interval_test += mymsecond(time1,time2);
-    }
-    #endif
     return load_memop(haddr, op);
 }
 
@@ -2358,12 +2321,6 @@ static inline void QEMU_ALWAYS_INLINE
 store_helper(CPUArchState *env, target_ulong addr, uint64_t val,
              MemOpIdx oi, uintptr_t retaddr, MemOp op)
 {
-    #ifdef TEST_TIME
-    struct timespec time1,time2;
-    if(is_test){
-        clock_gettime(CLOCK_REALTIME, &time1);
-    }
-    #endif
     uintptr_t mmu_idx = get_mmuidx(oi);
     uintptr_t index = tlb_index(env, mmu_idx, addr);
     CPUTLBEntry *entry = tlb_entry(env, mmu_idx, addr);
@@ -2379,13 +2336,11 @@ store_helper(CPUArchState *env, target_ulong addr, uint64_t val,
                              mmu_idx, retaddr);
     }
 
-    if(is_test) mmu_cnt++;
 
     /* If the TLB entry is for a different page, reload and try again.  */
     if (!tlb_hit(tlb_addr, addr)) {
         if (!victim_tlb_hit(env, mmu_idx, index, tlb_off,
             addr & TARGET_PAGE_MASK)) {
-            if(is_test) store_helper_cnt++;
             tlb_fill(env_cpu(env), addr, size, MMU_DATA_STORE,
                      mmu_idx, retaddr);
             index = tlb_index(env, mmu_idx, addr);
@@ -2459,12 +2414,6 @@ store_helper(CPUArchState *env, target_ulong addr, uint64_t val,
 
     haddr = (void *)((uintptr_t)addr + entry->addend);
     store_memop(haddr, val, op);
-    #ifdef TEST_TIME
-    if(is_test){
-        clock_gettime(CLOCK_REALTIME, &time2);
-        interval_test += mymsecond(time1,time2);
-    }
-    #endif
 }
 
 static void __attribute__((noinline))

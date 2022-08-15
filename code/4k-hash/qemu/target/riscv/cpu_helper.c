@@ -27,18 +27,6 @@
 #include "semihosting/common-semi.h"
 #include <stdio.h>
 
-/*全局变量:统计访存次数*/
-int hello_cnt = 0;
-double interval_test = 0.0;
-unsigned long all_cnt = 0;
-unsigned long tlb_cnt = 0;
-unsigned long eff_cnt = 0;
-unsigned long tlb_cnt2 = 0;
-unsigned long mmu_cnt = 0;
-unsigned long load_helper_cnt = 0;
-unsigned long store_helper_cnt = 0;
-bool is_test = false;
-
 int riscv_cpu_mmu_index(CPURISCVState *env, bool ifetch)
 {
 #ifdef CONFIG_USER_ONLY
@@ -854,30 +842,6 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
      * was called. Background registers will be used if the guest has
      * forced a two stage translation to be on (in HS or M mode).
      */
-    if(addr == 0xffffffff80205300){
-        FILE *p;
-        p=fopen("/home/oscomp/proj121-code/4k-hash/test","a+");
-        // fprintf(p,"hello_cnt = %d\n",hello_cnt);
-        hello_cnt++;
-        if(hello_cnt % 3 == 0 && hello_cnt != 0){
-            if(is_test == false)
-                is_test = true;
-            else{
-                is_test = false;
-                fprintf(p,"\n第%d次测试的访存次数为:%ld\n",hello_cnt/6,all_cnt);
-                fprintf(p,"mmu_cnt = %ld,测试时间为:%lf us\n",mmu_cnt,interval_test);
-                interval_test = 0.0;
-                all_cnt = 0;
-                tlb_cnt = 0;
-                eff_cnt = 0;
-                tlb_cnt2 = 0;
-                mmu_cnt = 0;
-                load_helper_cnt = 0;
-                store_helper_cnt = 0;
-            }
-        }
-        fclose(p);
-    }
     if (!riscv_cpu_virt_enabled(env) && two_stage)
     {
         use_background = true;
@@ -1088,8 +1052,6 @@ restart:
         {
             pte = address_space_ldq(cs->as, pte_addr, attrs, &res);
         }
-        
-        if(is_test == true) all_cnt++;
 
         if (res != MEMTX_OK)
         {
@@ -1455,25 +1417,12 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
             two_stage_lookup = true;
         }
     }
-
-    if (is_test == true) {
-        tlb_cnt++;
-        // if (tlb_cnt % 1000000 == 0){
-        //     FILE *p;
-        //     p = fopen("/home/oscomp/proj121-code/4k-hash/test", "a+");
-        //     fprintf(p, "tlb_cnt = %ld,all_cnt = %ld\n",tlb_cnt,all_cnt);
-        //     fclose(p);
-        // }
-    }
     
     if (riscv_cpu_virt_enabled(env) ||
         ((riscv_cpu_two_stage_lookup(mmu_idx) || two_stage_lookup) &&
          access_type != MMU_INST_FETCH))
     {
         /* Two stage lookup */
-        //p = fopen("/home/oscomp/hash/test", "a+");
-        //fprintf(p, "two stage lookup\n");
-        //fclose(p);
         ret = get_physical_address(env, &pa, &prot, address,
                                    &env->guest_phys_fault_addr, access_type,
                                    mmu_idx, true, true, false);
@@ -1485,9 +1434,6 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
          */
         if (ret == TRANSLATE_G_STAGE_FAIL)
         {
-            //p = fopen("/home/oscomp/hash/test", "a+");
-            //fprintf(p, "TRANSLATE_G_STAGE_FAIL\n");
-            //fclose(p);
             first_stage_error = false;
             access_type = MMU_DATA_LOAD;
         }
@@ -1500,15 +1446,9 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
         {
             /* Second stage lookup */
             im_address = pa;
-            //p = fopen("/home/oscomp/hash/test", "a+");
-            //fprintf(p, "pa_one=%lx\n", im_address);
-            //fclose(p);
             ret = get_physical_address_hash(env, &pa, &prot2, im_address, NULL,
                                             access_type, mmu_idx, false, true,
                                             false);
-            //p = fopen("/home/oscomp/hash/test", "a+");
-            //fprintf(p,"pa_two=%lx\n",pa);
-            //fclose(p);
             qemu_log_mask(CPU_LOG_MMU,
                           "%s 2nd-stage address=%" VADDR_PRIx " ret %d physical " TARGET_FMT_plx " prot %d\n",
                           __func__, im_address, ret, pa, prot2);
@@ -1516,9 +1456,6 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
             prot &= prot2;
             if (ret == TRANSLATE_SUCCESS)
             {   
-                //p = fopen("/home/oscomp/hash/test", "a+");
-                //fprintf(p,"look_success!\n");
-                //fclose(p);
                 ret = get_physical_address_pmp(env, &prot_pmp, &tlb_size, pa,
                                                size, access_type, mode);
 
@@ -1536,9 +1473,6 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
                  * Guest physical address translation failed, this is a HS
                  * level exception
                  */
-                //p = fopen("/home/oscomp/hash/test", "a+");
-                //fprintf(p, "first_stage_error_no\n");
-                //fclose(p);
                 first_stage_error = false;
                 env->guest_phys_fault_addr = (im_address |
                                               (address &
@@ -1550,14 +1484,8 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
     else
     {
         /* Single stage lookup */
-        //p = fopen("/home/oscomp/hash/test", "a+");
-        //fprintf(p, "single stage\n");
-        //fclose(p);
         ret = get_physical_address(env, &pa, &prot, address, NULL,
                                    access_type, mmu_idx, true, false, false);
-        //p = fopen("/home/oscomp/hash/test", "a+");
-        //fprintf(p, "pa=%lx\n", pa);
-        //fclose(p);
         qemu_log_mask(CPU_LOG_MMU,
                       "%s address=%" VADDR_PRIx " ret %d physical " TARGET_FMT_plx " prot %d\n",
                       __func__, address, ret, pa, prot);
@@ -1578,26 +1506,17 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
 
     if (ret == TRANSLATE_PMP_FAIL)
     {
-        //p = fopen("/home/oscomp/hash/test", "a+");
-        //fprintf(p, "TRANSLATE_PMP_FAIL\n");
-        //fclose(p);
         pmp_violation = true;
     }
 
     if (ret == TRANSLATE_SUCCESS)
     {
-        //p = fopen("/home/oscomp/hash/test", "a+");
         tlb_set_page(cs, address & ~(tlb_size - 1), pa & ~(tlb_size - 1),
                      prot, mmu_idx, tlb_size);
-        //fprintf(p, "%lx Success!\n",address);
-        //fclose(p);
         return true;
     }
     else if (probe)
     {
-        //p = fopen("/home/oscomp/hash/test", "a+");
-        //fprintf(p, "%lx proble\n",address);
-        //fclose(p);
         return false;
     }
     else
@@ -1608,9 +1527,6 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
                                 riscv_cpu_two_stage_lookup(mmu_idx));
         riscv_raise_exception(env, cs->exception_index, retaddr);
     }
-    //p = fopen("/home/oscomp/hash/test", "a+");
-    //fprintf(p, "%lx true at 1329\n",address);
-    //fclose(p);
     return true;
 }
 #endif /* !CONFIG_USER_ONLY */
@@ -1841,28 +1757,17 @@ static int get_physical_address_hash(CPURISCVState *env, hwaddr *physical,
     unsigned long block_offset = addr << 49 >> 61;
     unsigned long tag;
     unsigned long valid;
-    //p = fopen("/home/oscomp/test", "a+");
-    // fprintf(p, "idx = %ld\n", idx);
-    // fprintf(p, "block_offset = %ld\n", block_offset);
-    // fclose(p);
     hwaddr base = (hwaddr)get_field(env->hgatp, SATP64_PPN) << PGSHIFT;
     hwaddr block_addr = base + idx * 64;
-    // p = fopen("/home/oscomp/test", "a+");
-    // fprintf(p, "base = %lx\n", base);
-    // fprintf(p, "block_addr = %lx\n", block_addr);
-    // fclose(p);
+
     while (1)
     {
-        if(is_test == true) all_cnt++;
         tag = address_space_ldq(cs->as, block_addr, attrs, &res);
         valid = tag >> 56;
         if (!valid)
             return TRANSLATE_G_STAGE_FAIL;
         if ((tag & 0x0000ffffffffffff) == blockNum)
             break;
-            // p = fopen("/home/oscomp/test", "a+");
-            // fprintf(p, "entry = %lx\n",(block_addr-base)/64);
-            // fclose(p);
         block_addr = (block_addr-base+64)%(4096*128)+base;
     }
 
@@ -1870,23 +1775,14 @@ static int get_physical_address_hash(CPURISCVState *env, hwaddr *physical,
     unsigned long pte = address_space_ldq(cs->as, pte_addr, attrs, &res);
     pte = pte & 0x00ffffffffffffff;
     *physical = (pte >> 10 << 12) | (addr & 0xfff);
-    // p = fopen("/home/oscomp/test", "a+");
-    // fprintf(p, "physical = %lx\n", *physical);
-    // fclose(p);
     if (!(pte & PTE_V))
     {
         /* Invalid PTE */
-        // p = fopen("/home/oscomp/hash/test", "a+");
-        // fprintf(p, "error in 1885 Invalid PTE\n");
-        // fclose(p);
         return TRANSLATE_FAIL;
     }
     else if (access_type == MMU_DATA_STORE && !(pte & PTE_W))
     {
         /* Write access check failed */
-        // p = fopen("/home/oscomp/hash/test", "a+");
-        // fprintf(p, "error in 1893 Write access check failed\n");
-        // fclose(p);
         return TRANSLATE_FAIL;
     }
 
