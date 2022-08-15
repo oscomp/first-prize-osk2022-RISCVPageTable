@@ -4,6 +4,10 @@
 
 题目链接：[Proj121-Page table using hash table](https://github.com/oscomp/proj121-page-table-using-hashtable)&emsp;难度：**高**
 
+更详细的内容可以观看[2022全国大学生系统能力大赛操作系统设计赛第九场技术培训会项目四](https://www.bilibili.com/video/BV1hd4y1U7TH?spm_id_from=333.337.search-card.all.click)
+
+[直播录屏（纯享版）](Video/0731分享.mp4)
+
 ## 项目概述
     
 影响虚拟机访存性能的因素较多，从页表的角度来看，随着系统内存容量的快速增长，目前普遍采用的4KB页面导致了TLB条目数量过多，TLB换入换出开销较大，无法满足云计算性能要求，迫切需要更大粒度的页面（8KB以上）支持。而现有的RISC-V只支持4KB页大小，对内存需求较大的应用不友好。
