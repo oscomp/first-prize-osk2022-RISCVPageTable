@@ -1,4 +1,4 @@
-<div align=center><img src="images/logo.png" alt="logo" width = 60% height = 60% /></div>
+<div align=center><img src="images/logo.png" alt="logo" width = 55% height = 55% /></div>
 
 # Page table using hash table
 
