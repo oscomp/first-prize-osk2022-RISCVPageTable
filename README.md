@@ -18,12 +18,14 @@
 
 
 
-## 文档目录
+## 文档索引
 
-* Record：   存放了时间进度安排文件。
-* reference: 存放了该项目的参考文献。
-* howto:     操作手册(如何启动Host OS 与 Guest OS)
-* proj121开发文档
+* **[哈希页表实现虚拟机stage-2页表技术文档](doc/proj121开发文档.pdf)**
+* **[操作手册(如何启动Host OS 与 Guest OS)](doc/howto.md)**
+* **[项目进度及时间安排](Record/Schedule.md)**
+* **[项目参考文献](reference)**
+* **[7月31日技术报告PPT](doc/0731技术报告.pptx)**
+* **[操作系统教学知识点思维导图](doc/操作系统教学.png)**
 
 ## 完成情况
 
@@ -48,7 +50,11 @@
 我们在赛题要求全部完成的基础上，和指导老师交流后，对哈希页表进行了优化，并与16KB粒度结合，进一步提升了虚拟机性能，进行了综合地性能测试，详细开发情况见：[赛题完成情况详细说明](Schedule.md)
 
 
-## 四、测评结果
+## 测评结果
+
+以下数据为在 STREAM 测试程序上得到的结果，对所实现的16KB粒度多级页表与哈希页表的功能和性能进行了验证，对总访存次数，总响应时间，单次操作访存次数，单次操作响应时间，平均访存次数，平均响应时间进行了统计和分析。
+
+实验表明：本项目实现的16KB粒度页表能够正常支撑RISC-V KVM虚拟机的运行；与原有的4KB粒度的多级页表相比，内存访问次数降低74.14%，响应时间降低71.99%。此外，PTE紧致、PTE压缩等技术应用在哈希页表中，在16KB粒度页面的基础上，将内存访问次数进一步降低50.95%，响应时间降低32.35%。
 
 * **Guest OS 测评结果**
 
@@ -58,16 +64,16 @@
 <div align=center><img src="images/STREAM02.png" alt="总响应时间" width = 60% height = 60% /></div>
 
 3.单次操作访存次数
-<div align=center><img src="images/STREAM03.png" alt="单次操作访存次数" width = 60% height = 60% /></div>
+<div align=center><img src="images/MBW03.png" alt="单次操作访存次数" width = 60% height = 60% /></div>
 4.单次操作响应时间
-<div align=center><img src="images/STREAM04.png" alt="单次操作响应时间" width = 60% height = 60% /></div>
+<div align=center><img src="images/MBW04.png" alt="单次操作响应时间" width = 60% height = 60% /></div>
 
 5.平均访存开销
-<div align=center><img src="images/STREAM05.png" alt="平均访存开销" width = 60% height = 60% /></div>
+<div align=center><img src="images/MBW05.png" alt="平均访存开销" width = 60% height = 60% /></div>
 6.平均响应时间
-<div align=center><img src="images/STREAM06.png" alt="平均响应时间" width = 60% height = 60% /></div>
+<div align=center><img src="images/MBW06.png" alt="平均响应时间" width = 60% height = 60% /></div>
 
-详细测试情况见：[哈希页表实现虚拟机stage-2页表技术文档](proj121开发文档.pdf)
+我们还在 MBW、LMbench、Redis 等测试集对系统进行了综合测试，对异质负载和大规模高并发的场景也进行了模拟和测试。具体测试结果和教程编译运行上述测试程序集的操作方法可见：[exp_result目录](exp_result)，更详细测试分析可见：[哈希页表实现虚拟机stage-2页表技术文档第四章](proj121开发文档.pdf)
 
 
 
