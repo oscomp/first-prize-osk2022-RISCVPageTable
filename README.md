@@ -58,14 +58,14 @@
 <div align=center><img src="images/STREAM02.png" alt="总响应时间" width = 60% height = 60% /></div>
 
 3.单次操作访存次数
-<div align=center><img src="images/MBW03.png" alt="单次操作访存次数" width = 60% height = 60% /></div>
+<div align=center><img src="images/STREAM03.png" alt="单次操作访存次数" width = 60% height = 60% /></div>
 4.单次操作响应时间
-<div align=center><img src="images/MBW04.png" alt="单次操作响应时间" width = 60% height = 60% /></div>
+<div align=center><img src="images/STREAM04.png" alt="单次操作响应时间" width = 60% height = 60% /></div>
 
 5.平均访存开销
-<div align=center><img src="images/MBW05.png" alt="平均访存开销" width = 60% height = 60% /></div>
+<div align=center><img src="images/STREAM05.png" alt="平均访存开销" width = 60% height = 60% /></div>
 6.平均响应时间
-<div align=center><img src="images/MBW06.png" alt="平均响应时间" width = 60% height = 60% /></div>
+<div align=center><img src="images/STREAM06.png" alt="平均响应时间" width = 60% height = 60% /></div>
 
 详细测试情况见：[哈希页表实现虚拟机stage-2页表技术文档](proj121开发文档.pdf)
 
