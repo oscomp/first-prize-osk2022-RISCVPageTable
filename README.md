@@ -11,9 +11,7 @@
 本项目为Linux Kernel中搭建了一个16KB粒度的虚拟内存系统，实现了16KB粒度的two stage的内核虚拟化流程，设计并完成了在stage-2阶段的哈希寻址模式。这些工作有效提升了地址翻译的效率，从而提升了基于RISC-V处理器的Linux系统在内存敏感应用场景下的性能，为解决服务器的高性能计算需求提出了一个可行的解决方案，也为扩展RISC-V生态做出了贡献。
     
 为了进一步提升系统访存性能，我们希望通过优化stage-2页表的页粒度和页表机制来降低TLB压力，提升访存性能，间接地降低进程切换开销，做出了以下两点优化：
-
 ①在RISC-V的仿真器和Hypervisor中实现16KB粒度的页表，从而降低TLB压力，提升TLB命中率，最终提升访存性能。
-
 ②设计并使用16KB的哈希地址转换模式，减少寻址开销，从而进一步提升访存性能。
     
 我们在LMbench、Redis等测试集上进行了大量的测试实验，验证了所实现的16KB粒度多级页表与哈希页表的功能和性能。实验表明：本项目实现的16KB粒度页表能够正常支撑RISC-V KVM虚拟机的运行；与原有的4KB粒度的多级页表相比，内存访问次数降低74.14%，响应时间降低71.99%。此外，PTE紧致、PTE压缩等技术应用在哈希页表中，在16KB粒度页面的基础上，将内存访问次数进一步降低50.95%，响应时间降低32.35%。
@@ -39,6 +37,37 @@
  
 详细开发情况见：[赛题完成情况详细说明](Schedule.md)
 
+
+## 四、测评结果
+
+* **Guest OS 测评结果**
+1. 运行时间
+<div align=center><img src="images/guest-1M.png" alt="logo" width = 60% height = 60% /></div>
+2. 访存次数
+<div align=center><img src="images/stream-16k.png" alt="logo" width = 60% height = 60% /></div>
+
+* **Host OS 测评结果**
+<div align=center><img src="images/host-1M.png" alt="logo" width = 60% height = 60% /></div>
+
+详细测试情况见：[哈希页表实现虚拟机stage-2页表技术文档](proj121开发文档.pdf)
+
+
+
+## 未来展望
+- [ ] 进行更多云计算场景相关的测试，对项目性能进行更为详细地测验与分析。
+- [ ] 设计二维或更高为hash page walk并测试。
+- [ ] 探索更大粒度分页或者非分页的方式进行优化
+
+# 目录索引
+
+* code：     存放了改进后的linux源码，用于测试的`test_OS`以及修改的`RISC-V`仿真器。
+* images：   存放了此README文件引用的图片。
+* Record：   存放了时间进度安排文件。
+* reference: 存放了该项目的参考文献。
+* howto:     操作手册(如何启动Host OS 与 Guest OS)
+* proj121开发文档
+
+
 ## 队伍基本信息
 
 队名：“金角银角与钝角”来自**浙江大学**，基本情况如下：
@@ -56,50 +85,3 @@
 
 
 
-
-## 四、测评结果
-
-* **Guest OS 测评结果**
-1. 运行时间
-<div align=center><img src="images/guest-1M.png" alt="logo" width = 60% height = 60% /></div>
-2. 访存次数
-<div align=center><img src="images/stream-16k.png" alt="logo" width = 60% height = 60% /></div>
-
-* **Host OS 测评结果**
-<div align=center><img src="images/host-1M.png" alt="logo" width = 60% height = 60% /></div>
-
-详细测试情况见：[哈希页表实现虚拟机stage-2页表技术文档](proj121开发文档.pdf)
-
-## 五、当前碰到的困难
-
-
-* 测试手段较少,目前只在`stream`测试集上进行了性能测试。
-
-* 实现哈希页表的二级page walk。
-
-    由于kernel 5.17版本上内部耦合过多，我们需要实现一个Test OS，并在该Test OS上进行探索与实现。
-
-诚邀各位老师给出指导和建议。
-
-# 文档信息
-
-* 技术文档：[哈希页表实现虚拟机stage-2页表技术文档](proj121开发文档.pdf)
-
-
-详细测试情况请见[技术文档](proj121开发文档.pdf)。
-
-# 后续工作
-- [ ] 将16K解耦，使用户可通过Config文件设置页表粒度大小。
-- [ ] 将hash解耦，可以通过Config文件设置选择页表寻址逻辑。
-- [ ] 进行更多云计算场景相关的测试，对项目性能进行更为详细地测验与分析。
-- [ ] 设计二维或更高为hash page walk并测试。
-- [ ] 探索更大粒度分页或者非分页的方式进行优化
-
-# 目录索引
-
-* code：     存放了改进后的linux源码，用于测试的`test_OS`以及修改的`RISC-V`仿真器。
-* images：   存放了此README文件引用的图片。
-* Record：   存放了时间进度安排文件。
-* reference: 存放了该项目的参考文献。
-* howto:     操作手册(如何启动Host OS 与 Guest OS)
-* proj121开发文档
