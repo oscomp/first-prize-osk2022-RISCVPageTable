@@ -30,9 +30,10 @@
 
 |           | 目标内容| 完成情况                           |
 | --------- | ------ | ------------------------------ |
-| 第一题 | 用RISC-V仿真平台运行带有RISC-V Hypervisor的Host OS | 已完成，Host OS选择为Linux 5.17，带有H-extension，仿真器选择QEMU| 
-| 第一题 | 用RISC-V QEMU拉起运行在RISC-V Hypervisor之上的Guest OS  | 已完成|
-| 第二题 |设计RISC-V stage-2的16K粒度的页表项格式 | 已完成 |
+| 第一题 | 用RISC-V仿真平台运行带有RISC-V Hypervisor的Host OS | 已完成，选择 Linux 5.17 作为 Host OS，使用 QEMU 作为仿真器| 
+| 第一题 | 用RISC-V QEMU拉起运行在RISC-V Hypervisor之上的Guest OS  | 已完成，选择 Linux 5.17 作为 Guest OS，使用 KVMTools 作为用户态 QEMU|
+| 第二题 |设计RISC-V stage-2的16K粒度的页表项格式 | 已完成，并设计 16KB 粒度多级页表的 SV58 虚拟内存系统|
+| 额外完成 | 设计一个搭载 SV58 虚拟内存系统的 Test OS 对 QEMU 中仿真逻辑进行进行验证| 已完成，并顺利地在 QEMU 中运行，验证了SV58 及其仿真逻辑的正确性|
 | 第二题 | 在RISC-V Hypervior的stage-2缺页流程中，建立以16K粒度的页表 | 已完成 |
 | 第二题 | 在RISC-V仿真器中，在stage-2的MMU中实现16K粒度的页表寻址的仿真逻辑 | 已完成|
 | 第三题 | 设计RISC-V stage-2的哈希页表| 已完成|
