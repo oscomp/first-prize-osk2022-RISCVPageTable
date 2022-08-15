@@ -51,10 +51,21 @@
 ## 四、测评结果
 
 * **Guest OS 测评结果**
-1.响应时间
-<div align=center><img src="images/单次操作响应时间（MBW 10M）.png" alt="logo" width = 60% height = 60% /></div>
-2.访存次数
-<div align=center><img src="images/单次操作访存开销（MBW 10M）.png" alt="logo" width = 60% height = 60% /></div>
+
+1.总访存次数
+<div align=center><img src="images/MBW02.png" alt="总访存次数" width = 60% height = 60% /></div>
+2.总响应时间
+<div align=center><img src="images/MBW01.png" alt="总响应时间" width = 60% height = 60% /></div>
+
+3.单次操作访存次数
+<div align=center><img src="images/MBW03.png" alt="单次操作访存次数" width = 60% height = 60% /></div>
+4.单次操作响应时间
+<div align=center><img src="images/MBW04.png" alt="单次操作响应时间" width = 60% height = 60% /></div>
+
+5.平均访存开销
+<div align=center><img src="images/MBW05.png" alt="平均访存开销" width = 60% height = 60% /></div>
+6.平均响应时间
+<div align=center><img src="images/MBW06.png" alt="平均响应时间" width = 60% height = 60% /></div>
 
 详细测试情况见：[哈希页表实现虚拟机stage-2页表技术文档](proj121开发文档.pdf)
 
@@ -88,8 +99,4 @@
 | 指导教师  | 寿黎但（教授） | 浙江大学数据库和数据智能实验室 | |
 | 赛题导师  | 高金皓         | 华为技术有限公司|gaojinhao@huawei.com|
 | 赛题导师  | 万波           | 华为技术有限公司||
-
-
-
-
 
