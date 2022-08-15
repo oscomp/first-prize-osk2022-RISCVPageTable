@@ -60,13 +60,10 @@
 ## 四、测评结果
 
 * **Guest OS 测评结果**
-1. 运行时间
-<div align=center><img src="images/guest-1M.png" alt="logo" width = 60% height = 60% /></div>
-2. 访存次数
-<div align=center><img src="images/stream-16k.png" alt="logo" width = 60% height = 60% /></div>
-
-* **Host OS 测评结果**
-<div align=center><img src="images/host-1M.png" alt="logo" width = 60% height = 60% /></div>
+1.响应时间
+<div align=center><img src="images/单次操作响应时间（MBW 10M）.png" alt="logo" width = 60% height = 60% /></div>
+2.访存次数
+<div align=center><img src="images/单次操作访存开销（MBW 10M）.png" alt="logo" width = 60% height = 60% /></div>
 
 详细测试情况见：[哈希页表实现虚拟机stage-2页表技术文档](proj121开发文档.pdf)
 
