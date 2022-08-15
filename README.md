@@ -2,7 +2,7 @@
 
 # Page table using hash table
 
-题目链接：[Proj121-Page table using hash table](https://github.com/oscomp/proj121-page-table-using-hashtable)     难度：**高**
+题目链接：[Proj121-Page table using hash table](https://github.com/oscomp/proj121-page-table-using-hashtable)&emsp;难度：**高**
 
 ## 项目概述
     
