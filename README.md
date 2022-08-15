@@ -53,9 +53,9 @@
 * **Guest OS 测评结果**
 
 1.总访存次数
-<div align=center><img src="images/MBW02.png" alt="总访存次数" width = 60% height = 60% /></div>
+<div align=center><img src="images/STREAM01.png" alt="总访存次数" width = 60% height = 60% /></div>
 2.总响应时间
-<div align=center><img src="images/MBW01.png" alt="总响应时间" width = 60% height = 60% /></div>
+<div align=center><img src="images/STREAM02.png" alt="总响应时间" width = 60% height = 60% /></div>
 
 3.单次操作访存次数
 <div align=center><img src="images/MBW03.png" alt="单次操作访存次数" width = 60% height = 60% /></div>
