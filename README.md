@@ -4,6 +4,8 @@
 
 题目链接：[Proj121-Page table using hash table](https://github.com/oscomp/proj121-page-table-using-hashtable)&emsp;难度：**高**
 
+更详细的内容可以观看[2022全国大学生系统能力大赛操作系统设计赛第九场技术培训会项目四](https://www.bilibili.com/video/BV1hd4y1U7TH?spm_id_from=333.337.search-card.all.click)&emsp;[直播录屏（纯享版）](Video/0731分享.mp4)
+
 ## 项目概述
     
 影响虚拟机访存性能的因素较多，从页表的角度来看，随着系统内存容量的快速增长，目前普遍采用的4KB页面导致了TLB条目数量过多，TLB换入换出开销较大，无法满足云计算性能要求，迫切需要更大粒度的页面（8KB以上）支持。而现有的RISC-V只支持4KB页大小，对内存需求较大的应用不友好。
@@ -76,14 +78,17 @@
 
 我们还在 MBW、LMbench、Redis 等测试集对系统进行了综合测试，对异质负载和大规模高并发的场景也进行了模拟和测试。具体测试结果和教程编译运行上述测试程序集的操作方法可见：[exp_result目录](exp_result)，更详细测试分析可见：[哈希页表实现虚拟机stage-2页表技术文档第四章](doc/proj121开发文档.pdf)
 
+## 后续工作
 
+- [ ] 解耦不同页面粒度和页表形式，使用户可以config文件在编译时进行选择
+- [ ] 撰写专利申请书，进行专利申请的流程
 
 ## 未来展望
 - [ ] 进行更多云计算场景相关的测试，对项目性能进行更为详细地测验与分析。
 - [ ] 设计二维或更高为hash page walk并测试。
 - [ ] 探索更大粒度分页或者非分页的方式进行优化
 
-# 目录索引
+## 文件目录
 
 * code：     存放了改进后的linux源码，用于测试的`test_OS`以及修改的`RISC-V`仿真器。
 * exp_result:存放了测试结果，包含MBW,STREAM,LMbench和Redis四个benchmark测试结果。
@@ -91,7 +96,7 @@
 * Record：   存放了时间进度安排文件。
 * reference: 存放了该项目的参考文献。
 * howto:     操作手册(如何启动Host OS 与 Guest OS)
-* proj121开发文档
+
 
 
 ## 队伍基本信息
