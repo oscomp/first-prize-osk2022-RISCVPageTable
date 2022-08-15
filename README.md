@@ -71,7 +71,7 @@
 6.平均响应时间
 <div align=center><img src="images/MBW06.png" alt="平均响应时间" width = 60% height = 60% /></div>
 
-我们还在 MBW、LMbench、Redis 等测试集对系统进行了综合测试，对异质负载和大规模高并发的场景也进行了模拟和测试。具体测试结果和教程编译运行上述测试程序集的教程可见：[exp_result目录](exp_result)，更详细测试分析可见：[哈希页表实现虚拟机stage-2页表技术文档第四章](proj121开发文档.pdf)
+我们还在 MBW、LMbench、Redis 等测试集对系统进行了综合测试，对异质负载和大规模高并发的场景也进行了模拟和测试。具体测试结果和教程编译运行上述测试程序集的操作方法可见：[exp_result目录](exp_result)，更详细测试分析可见：[哈希页表实现虚拟机stage-2页表技术文档第四章](proj121开发文档.pdf)
 
 
 
