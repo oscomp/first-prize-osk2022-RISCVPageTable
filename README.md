@@ -27,6 +27,19 @@
 
 ## 完成情况
 
+
+|           | 目标内容| 完成情况                           |
+| --------- | ------ | ------------------------------ |
+| 第一题 | 用RISC-V仿真平台运行带有RISC-V Hypervisor的Host OS | 已完成| 
+| 第一题 | 用RISC-V QEMU拉起运行在RISC-V Hypervisor之上的Guest OS  | 已完成|
+| 第二题 |设计RISC-V stage-2的16K粒度的页表项格式 | 已完成 |
+| 第二题 | 在RISC-V Hypervior的stage-2缺页流程中，建立以16K粒度的页表 | 已完成 |
+| 第二题 | 在RISC-V仿真器中，在stage-2的MMU中实现16K粒度的页表寻址的仿真逻辑 | 已完成|
+| 第三题 | 设计RISC-V stage-2的哈希页表| 已完成|
+| 第三题 | 在RISC-V Hypervior的stage-2缺页流程中，实现哈希页表建立过程| 已完成|
+| 第三题 | 在RISC-V仿真器中，在stage-2的MMU中实现哈希页表寻址的仿真逻辑| 已完成|
+
+
 - [x] 第一题：基本的环境搭建和熟悉
 - [x] 第二题：在RISC-V的stage-2中实现了16K粒度的页表项格式
 - [x] 第三题：在RISC-V的stage-2中实现了哈希页表
@@ -41,11 +54,10 @@
 ## 四、测评结果
 
 * **Guest OS 测评结果**
-
 1.响应时间
-<div align=center><img src="images/MBW10M-1.png" alt="响应时间" width = 60% height = 60% /></div>
+<div align=center><img src="images/单次操作响应时间（MBW 10M）.png" alt="logo" width = 60% height = 60% /></div>
 2.访存次数
-<div align=center><img src="images/MBW10M-2.png" alt="访存次数" width = 60% height = 60% /></div>
+<div align=center><img src="images/单次操作访存开销（MBW 10M）.png" alt="logo" width = 60% height = 60% /></div>
 
 详细测试情况见：[哈希页表实现虚拟机stage-2页表技术文档](proj121开发文档.pdf)
 
