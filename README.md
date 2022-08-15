@@ -1,4 +1,4 @@
-<div align=center><img src="images/logo.png" alt="logo" width = 70% height = 70% /></div>
+<div align=center><img src="images/logo.png" alt="logo" width = 60% height = 60% /></div>
 
 # Page table using hash table
 
@@ -94,9 +94,9 @@
 |           | 姓名   | 单位                           | 联系方式 | 
 | --------- | ------ | ------------------------------ |---------|
 | 小组成员1 | 周宇鑫（本科） | 浙江大学竺可桢学院             | 3190105155@zju.edu.cn|
-| 小组成员2 | 李政  （本科）   | 浙江大学竺可桢学院             |3190105300@zju.edu.cn|
+| 小组成员2 | 李&emsp;政（本科）   | 浙江大学竺可桢学院             |3190105300@zju.edu.cn|
 | 小组成员3 | 赵晨希（本科） | 浙江大学竺可桢学院             |3190102973@zju.edu.cn|
 | 指导教师  | 寿黎但（教授） | 浙江大学数据库和数据智能实验室 | |
 | 赛题导师  | 高金皓         | 华为技术有限公司|gaojinhao@huawei.com|
-| 赛题导师  | 万波           | 华为技术有限公司||
+| 赛题导师  | 万&emsp;波         | 华为技术有限公司||
 
